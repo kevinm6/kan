@@ -435,6 +435,92 @@ describe("CardService.create", () => {
   });
 });
 
+describe("CardService comment webhooks", () => {
+  const commentCard = {
+    ...cardMeta(),
+    publicId: "card_1234567",
+    title: "Test card",
+    description: "Card description",
+    dueDate: null,
+    listPublicId: "list_1234567",
+  };
+
+  beforeEach(() => {
+    vi.spyOn(cardRepo, "getWorkspaceAndCardIdByCardPublicId").mockResolvedValue(
+      commentCard as never,
+    );
+    stubDetail();
+  });
+
+  it("fires a webhook when a comment is created", async () => {
+    vi.spyOn(cardCommentRepo, "create").mockResolvedValue({
+      id: 21,
+      publicId: "comment_123456",
+      comment: "A new comment",
+    } as never);
+
+    await service.addComment({
+      cardPublicId: commentCard.publicId,
+      comment: "A new comment",
+      userId: "user_1",
+    });
+
+    const payload = vi.mocked(webhook.sendWebhooksForWorkspace).mock
+      .calls[0]?.[2];
+    expect(payload?.event).toBe("card.comment.created");
+    expect(payload?.data.card).toMatchObject({
+      publicId: commentCard.publicId,
+      title: commentCard.title,
+      boardPublicId: commentCard.boardPublicId,
+    });
+    expect(payload?.data.comment).toEqual({
+      publicId: "comment_123456",
+      comment: "A new comment",
+    });
+  });
+
+  it("fires a webhook when a comment is deleted", async () => {
+    vi.spyOn(cardCommentRepo, "getByPublicId").mockResolvedValue({
+      id: 21,
+      publicId: "comment_123456",
+      cardId: commentCard.id,
+      createdBy: "user_1",
+      comment: "A deleted comment",
+    } as never);
+    vi.spyOn(cardCommentRepo, "softDelete").mockResolvedValue({
+      id: 21,
+    } as never);
+
+    await service.deleteComment({
+      cardPublicId: commentCard.publicId,
+      commentPublicId: "comment_123456",
+      userId: "user_1",
+    });
+
+    const payload = vi.mocked(webhook.sendWebhooksForWorkspace).mock
+      .calls[0]?.[2];
+    expect(payload?.event).toBe("card.comment.deleted");
+    expect(payload?.data.comment).toEqual({
+      publicId: "comment_123456",
+      comment: "A deleted comment",
+    });
+  });
+
+  it("does not fire a webhook when comment creation fails", async () => {
+    vi.spyOn(cardCommentRepo, "create").mockResolvedValue(undefined as never);
+
+    await expect(
+      service.addComment({
+        cardPublicId: commentCard.publicId,
+        comment: "A comment that failed",
+        userId: "user_1",
+      }),
+    ).rejects.toMatchObject({ status: 500 });
+
+    expect(webhook.sendWebhooksForWorkspace).not.toHaveBeenCalled();
+  });
+});
+
 describe("CardService.update", () => {
   const existing = {
     id: 5,

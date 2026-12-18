@@ -18,6 +18,8 @@ export const webhookEvents = [
   "card.created",
   "card.updated",
   "card.moved",
+  "card.comment.created",
+  "card.comment.deleted",
   "card.archived",
   "card.unarchived",
   "card.deleted",

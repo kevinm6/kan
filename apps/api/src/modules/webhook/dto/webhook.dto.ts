@@ -50,7 +50,9 @@ export const CreateWebhookSchema = z.object({
   events: z
     .array(WebhookEventSchema)
     .min(1)
-    .describe("Card events to send, e.g. ['card.created', 'card.moved']."),
+    .describe(
+      "Webhook events to send, e.g. ['card.created', 'card.comment.created'].",
+    ),
 });
 
 export class CreateWebhookDto extends createZodDto(CreateWebhookSchema) {}
@@ -74,7 +76,9 @@ export const UpdateWebhookSchema = z.object({
     .array(WebhookEventSchema)
     .min(1)
     .optional()
-    .describe("Card events to send, e.g. ['card.created', 'card.moved']."),
+    .describe(
+      "Webhook events to send, e.g. ['card.created', 'card.comment.created'].",
+    ),
   active: z.boolean().optional().describe("Whether the webhook sends events."),
 });
 

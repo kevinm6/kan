@@ -8760,6 +8760,8 @@
                       "card.created",
                       "card.updated",
                       "card.moved",
+                      "card.comment.created",
+                      "card.comment.deleted",
                       "card.archived",
                       "card.unarchived",
                       "card.deleted"
@@ -8825,12 +8827,14 @@
                 "card.created",
                 "card.updated",
                 "card.moved",
+                "card.comment.created",
+                "card.comment.deleted",
                 "card.archived",
                 "card.unarchived",
                 "card.deleted"
               ]
             },
-            "description": "Card events to send, e.g. ['card.created', 'card.moved']."
+            "description": "Webhook events to send, e.g. ['card.created', 'card.comment.created']."
           }
         },
         "required": [
@@ -8859,6 +8863,8 @@
                 "card.created",
                 "card.updated",
                 "card.moved",
+                "card.comment.created",
+                "card.comment.deleted",
                 "card.archived",
                 "card.unarchived",
                 "card.deleted"
@@ -8909,7 +8915,7 @@
             "maxLength": 512
           },
           "events": {
-            "description": "Card events to send, e.g. ['card.created', 'card.moved'].",
+            "description": "Webhook events to send, e.g. ['card.created', 'card.comment.created'].",
             "minItems": 1,
             "type": "array",
             "items": {
@@ -8918,6 +8924,8 @@
                 "card.created",
                 "card.updated",
                 "card.moved",
+                "card.comment.created",
+                "card.comment.deleted",
                 "card.archived",
                 "card.unarchived",
                 "card.deleted"

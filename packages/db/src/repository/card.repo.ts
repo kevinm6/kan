@@ -932,7 +932,15 @@ export const getWorkspaceAndCardIdByCardPublicId = async (
   cardPublicId: string,
 ) => {
   const result = await db.query.cards.findFirst({
-    columns: { id: true, createdBy: true, archivedAt: true },
+    columns: {
+      id: true,
+      publicId: true,
+      title: true,
+      description: true,
+      dueDate: true,
+      createdBy: true,
+      archivedAt: true,
+    },
     where: and(eq(cards.publicId, cardPublicId), isNull(cards.deletedAt)),
     with: {
       list: {
@@ -955,6 +963,10 @@ export const getWorkspaceAndCardIdByCardPublicId = async (
   return result
     ? {
         id: result.id,
+        publicId: result.publicId,
+        title: result.title,
+        description: result.description,
+        dueDate: result.dueDate,
         createdBy: result.createdBy,
         archivedAt: result.archivedAt,
         workspaceId: result.list.board.workspaceId,

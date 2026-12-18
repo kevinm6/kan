@@ -1538,6 +1538,8 @@ export const WebhookListResponseDtoOutputResultsItemEventsItem = {
   cardcreated: 'card.created',
   cardupdated: 'card.updated',
   cardmoved: 'card.moved',
+  cardcommentcreated: 'card.comment.created',
+  cardcommentdeleted: 'card.comment.deleted',
   cardarchived: 'card.archived',
   cardunarchived: 'card.unarchived',
   carddeleted: 'card.deleted',
@@ -1570,6 +1572,8 @@ export const CreateWebhookDtoEventsItem = {
   cardcreated: 'card.created',
   cardupdated: 'card.updated',
   cardmoved: 'card.moved',
+  cardcommentcreated: 'card.comment.created',
+  cardcommentdeleted: 'card.comment.deleted',
   cardarchived: 'card.archived',
   cardunarchived: 'card.unarchived',
   carddeleted: 'card.deleted',
@@ -1590,7 +1594,7 @@ export interface CreateWebhookDto {
      */
   secret?: string;
   /**
-     * Card events to send, e.g. ['card.created', 'card.moved'].
+     * Webhook events to send, e.g. ['card.created', 'card.comment.created'].
      * @minItems 1
      */
   events: CreateWebhookDtoEventsItem[];
@@ -1603,6 +1607,8 @@ export const WebhookResponseDtoOutputEventsItem = {
   cardcreated: 'card.created',
   cardupdated: 'card.updated',
   cardmoved: 'card.moved',
+  cardcommentcreated: 'card.comment.created',
+  cardcommentdeleted: 'card.comment.deleted',
   cardarchived: 'card.archived',
   cardunarchived: 'card.unarchived',
   carddeleted: 'card.deleted',
@@ -1630,6 +1636,8 @@ export const UpdateWebhookDtoEventsItem = {
   cardcreated: 'card.created',
   cardupdated: 'card.updated',
   cardmoved: 'card.moved',
+  cardcommentcreated: 'card.comment.created',
+  cardcommentdeleted: 'card.comment.deleted',
   cardarchived: 'card.archived',
   cardunarchived: 'card.unarchived',
   carddeleted: 'card.deleted',
@@ -1650,7 +1658,7 @@ export interface UpdateWebhookDto {
      */
   secret?: string;
   /**
-     * Card events to send, e.g. ['card.created', 'card.moved'].
+     * Webhook events to send, e.g. ['card.created', 'card.comment.created'].
      * @minItems 1
      */
   events?: UpdateWebhookDtoEventsItem[];

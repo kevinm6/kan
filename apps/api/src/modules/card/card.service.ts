@@ -323,6 +323,11 @@ export class CardService {
       createdBy: userId,
     });
 
+    this.sendCommentWebhook("card.comment.created", card, {
+      publicId: newComment.publicId,
+      comment: newComment.comment,
+    });
+
     void sendMentionEmails({
       db: db,
       cardPublicId: input.cardPublicId,
@@ -504,6 +509,11 @@ export class CardService {
       cardId: card.id,
       commentId: existingComment.id,
       createdBy: userId,
+    });
+
+    this.sendCommentWebhook("card.comment.deleted", card, {
+      publicId: existingComment.publicId,
+      comment: existingComment.comment,
     });
 
     publishBoardChange(card.boardId, input.cardPublicId);
@@ -1303,6 +1313,37 @@ export class CardService {
           boardName: card.boardName,
           listName: fullCard.list.name,
           user: { id: user.userId, name: user.userName },
+        },
+      ),
+    ).catch((error) => {
+      log.error({ err: error }, "Webhook delivery failed");
+    });
+  }
+
+  private sendCommentWebhook(
+    event: "card.comment.created" | "card.comment.deleted",
+    card: NonNullable<
+      Awaited<ReturnType<typeof cardRepo.getWorkspaceAndCardIdByCardPublicId>>
+    >,
+    comment: { publicId: string; comment: string },
+  ) {
+    sendWebhooksForWorkspace(
+      db,
+      card.workspaceId,
+      createCardWebhookPayload(
+        event,
+        {
+          publicId: card.publicId,
+          title: card.title,
+          description: card.description,
+          dueDate: card.dueDate,
+          listPublicId: card.listPublicId,
+        },
+        {
+          boardPublicId: card.boardPublicId,
+          boardName: card.boardName,
+          listName: card.listName,
+          comment,
         },
       ),
     ).catch((error) => {

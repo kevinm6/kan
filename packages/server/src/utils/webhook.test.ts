@@ -214,6 +214,29 @@ describe("webhook utilities", () => {
       });
     });
 
+    it("includes comment context when provided", () => {
+      const payload = createCardWebhookPayload(
+        "card.comment.created",
+        {
+          publicId: "card-pub-123",
+          title: "Test Card",
+          listPublicId: "list-456",
+        },
+        {
+          boardPublicId: "board-789",
+          comment: {
+            publicId: "comment-123",
+            comment: "A new comment",
+          },
+        },
+      );
+
+      expect(payload.data.comment).toEqual({
+        publicId: "comment-123",
+        comment: "A new comment",
+      });
+    });
+
     it("includes changes for card.updated events", () => {
       const payload = createCardWebhookPayload(
         "card.updated",
